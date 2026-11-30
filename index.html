@@ -341,10 +341,9 @@ dialog{overscroll-behavior:contain}
 .tpk{margin:14px 0 4px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--surface)}
 .tpk summary{font-family:var(--display);font-weight:700;font-size:1.05rem;cursor:pointer}
 .tpk[open] summary{margin-bottom:6px}
-.pks{align-items:flex-start}
-.pks .pk{box-sizing:border-box;height:44px}
-.pks .pk small{line-height:1.1}
-.pkpad{visibility:hidden}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));align-items:stretch}
+.pks .pk{box-sizing:border-box;height:44px;width:100%;min-width:0;margin:0;padding:3px 2px;justify-content:center;align-items:center;text-align:center}
+.pks .pk small{line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 </style>
 </head>
 <body>
@@ -848,7 +847,7 @@ dialog{overscroll-behavior:contain}
       var mine = ps.filter(function(x){ return x.r === r; });
       var gone = (P.traded||[]).filter(function(x){ return x.r === r && x.orig === mgr && x.owner !== mgr; })[0];
       if (gone){ chips += '<span class="pk pkno" title="Traded to '+esc(gone?gone.owner:'')+'"><span class="pkn">'+ord(r)+'</span><small>to '+esc(gone?gone.owner:'?')+'</small></span>'; }
-      mine.forEach(function(x){ chips += x.t ? '<button type="button" class="pk pkin" data-tr="'+esc(x.t.tr||'')+'">'+ord(r)+'<small>from '+esc(x.orig)+'</small></button>' : '<span class="pk">'+ord(r)+'<small class="pkpad">&nbsp;</small></span>'; });
+      mine.forEach(function(x){ chips += x.t ? '<button type="button" class="pk pkin" data-tr="'+esc(x.t.tr||'')+'">'+ord(r)+'<small>from '+esc(x.orig)+'</small></button>' : '<span class="pk">'+ord(r)+'</span>'; });
     }
     return '<h4 class="fdr">'+esc(P.year)+' draft picks <span class="trpos">'+ps.length+' picks</span></h4><div class="pks">'+chips+'</div>';
   }

@@ -341,6 +341,10 @@ dialog{overscroll-behavior:contain}
 .tpk{margin:14px 0 4px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--surface)}
 .tpk summary{font-family:var(--display);font-weight:700;font-size:1.05rem;cursor:pointer}
 .tpk[open] summary{margin-bottom:6px}
+.pks{align-items:flex-start}
+.pks .pk{box-sizing:border-box;height:44px}
+.pks .pk small{line-height:1.1}
+.pkpad{visibility:hidden}
 </style>
 </head>
 <body>
@@ -842,8 +846,9 @@ dialog{overscroll-behavior:contain}
     var ps = picksOf(mgr), chips = '';
     for (var r=1;r<=P.rounds;r++){
       var mine = ps.filter(function(x){ return x.r === r; });
-      if (!mine.length){ var gone = (P.traded||[]).filter(function(x){ return x.r === r && x.orig === mgr; })[0]; chips += '<span class="pk pkno" title="Traded to '+esc(gone?gone.owner:'')+'"><span class="pkn">'+ord(r)+'</span><small>to '+esc(gone?gone.owner:'?')+'</small></span>'; }
-      mine.forEach(function(x){ chips += x.t ? '<button type="button" class="pk pkin" data-tr="'+esc(x.t.tr||'')+'">'+ord(r)+'<small>from '+esc(x.orig)+'</small></button>' : '<span class="pk">'+ord(r)+'</span>'; });
+      var gone = (P.traded||[]).filter(function(x){ return x.r === r && x.orig === mgr && x.owner !== mgr; })[0];
+      if (gone){ chips += '<span class="pk pkno" title="Traded to '+esc(gone?gone.owner:'')+'"><span class="pkn">'+ord(r)+'</span><small>to '+esc(gone?gone.owner:'?')+'</small></span>'; }
+      mine.forEach(function(x){ chips += x.t ? '<button type="button" class="pk pkin" data-tr="'+esc(x.t.tr||'')+'">'+ord(r)+'<small>from '+esc(x.orig)+'</small></button>' : '<span class="pk">'+ord(r)+'<small class="pkpad">&nbsp;</small></span>'; });
     }
     return '<h4 class="fdr">'+esc(P.year)+' draft picks <span class="trpos">'+ps.length+' picks</span></h4><div class="pks">'+chips+'</div>';
   }
